@@ -11,25 +11,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; }
-  body {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: "Chalkboard SE", "Comic Sans MS", "Marker Felt", system-ui, sans-serif;
-    transition: background 2s;
+  body { font-family: "Chalkboard SE", "Comic Sans MS", "Marker Felt", sans-serif; }
+  /* solid colour first so older iPads always get red/green, gradient on top where supported */
+  body.night {
+    background-color: #a3123a;
+    background-image: -webkit-radial-gradient(50% 30%, circle cover, #d4204f 0%, #a3123a 55%, #6e0a28 100%);
+    background-image: radial-gradient(circle at 50% 30%, #d4204f 0%, #a3123a 55%, #6e0a28 100%);
   }
-  body.night { background: radial-gradient(circle at 50% 30%, #d4204f 0%, #a3123a 55%, #6e0a28 100%); }
-  body.day   { background: radial-gradient(circle at 50% 30%, #5be08a 0%, #2bb35f 55%, #17803f 100%); }
-
-  svg { width: 100vw; height: 78vh; display: block; }
+  body.day {
+    background-color: #2bb35f;
+    background-image: -webkit-radial-gradient(50% 30%, circle cover, #5be08a 0%, #2bb35f 55%, #17803f 100%);
+    background-image: radial-gradient(circle at 50% 30%, #5be08a 0%, #2bb35f 55%, #17803f 100%);
+  }
+  #wrap {
+    position: absolute; top: 50%; left: 0; width: 100%; text-align: center;
+    -webkit-transform: translateY(-50%); transform: translateY(-50%);
+  }
+  svg { display: block; margin: 0 auto; }
   /* storybook parchment label to match the watercolour pictures */
   .msg {
     font-family: "Kalam", "Chalkboard SE", "Comic Sans MS", cursive;
-    font-weight: 700; font-size: clamp(22px, 4.4vw, 56px); white-space: nowrap; line-height: 1.15;
-    color: #5b3a2c; text-align: center;
-    margin: 2.2vh 4vw 0; padding: .35em 1.4em .4em;
-    background:
-      radial-gradient(ellipse at 20% 30%, var(--wash) 0%, transparent 60%),
-      radial-gradient(ellipse at 85% 70%, var(--wash) 0%, transparent 55%),
-      linear-gradient(#f6ecd6, #ecdcbc);
+    font-weight: 700; font-size: 40px; white-space: nowrap; line-height: 1.15;
+    color: #5b3a2c; text-align: center; display: inline-block;
+    margin-top: 18px; padding: .35em 1.4em .4em;
+    background-color: #f1e4c9;
+    background-image: -webkit-linear-gradient(top, #f6ecd6, #ecdcbc);
+    background-image: linear-gradient(#f6ecd6, #ecdcbc);
     border-radius: 2em 2.4em 2.1em 2.6em / 1.6em 1.3em 1.7em 1.4em;
     box-shadow: 0 6px 24px rgba(0,0,0,.28), inset 0 0 22px rgba(140,100,60,.28);
     text-shadow: 0 1px 0 rgba(255,255,255,.6);
@@ -37,11 +44,11 @@
   }
   .msg::before, .msg::after {
     content: "✦"; color: #d4a437; font-size: .6em; position: absolute; top: 50%;
-    transform: translateY(-50%); text-shadow: 0 0 8px rgba(255,220,120,.9);
+    -webkit-transform: translateY(-50%); transform: translateY(-50%); text-shadow: 0 0 8px rgba(255,220,120,.9);
   }
   .msg::before { left: .55em; } .msg::after { right: .55em; }
-  body.night { --wash: rgba(200,90,110,.35); }
-  body.day   { --wash: rgba(120,190,110,.35); }
+  body.night .msg { box-shadow: 0 6px 24px rgba(0,0,0,.28), inset 0 0 26px rgba(200,90,110,.45); }
+  body.day   .msg { box-shadow: 0 6px 24px rgba(0,0,0,.28), inset 0 0 26px rgba(110,180,100,.45); }
   .scene { display: none; }
   body.night .night-scene, body.day .day-scene { display: inline; }
   body.night .day-msg, body.day .night-msg { display: none; }
@@ -70,13 +77,14 @@
 
   .sparkle { animation: twinkle 1.2s ease-in-out infinite; }
   .sparkle.d1 { animation-delay: .4s; } .sparkle.d2 { animation-delay: .8s; }
-  .photo { display: none; max-width: 94vw; max-height: 72vh; border-radius: 28px;
-           border: 10px solid #efe2c6; box-shadow: 0 10px 40px rgba(0,0,0,.3); object-fit: contain; }
+  .photo { display: none; margin: 0 auto; border-radius: 28px;
+           border: 10px solid #efe2c6; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
   body.has-night.night .photo.night-img, body.has-day.day .photo.day-img { display: block; }
   body.has-night.night svg, body.has-day.day svg { display: none; }
 </style>
 </head>
 <body class="night">
+<div id="wrap">
 
 <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
   <defs>
@@ -261,24 +269,47 @@
   </g>
 </svg>
 
-<img class="photo night-img" src="night.jpg" alt="" onload="window.update&&update()">
-<img class="photo day-img" src="day.jpg" alt="" onload="window.update&&update()">
+<img class="photo night-img" src="night.jpg" alt="" onload="window.update&&window.update()">
+<img class="photo day-img" src="day.jpg" alt="" onload="window.update&&window.update()">
 
 <div class="msg night-msg">Shh… stay in bed 🌙</div>
 <div class="msg day-msg">Good morning! Time to get up ☀️</div>
 
 <script>
   // Green (awake) from 6:01am to 6:59pm; red (sleep) from 7:00pm to 6:00am
-  function update() {
-    const now = new Date();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    const awake = mins >= 6 * 60 + 1 && mins < 19 * 60;
+  function setMode() {
+    var now = new Date();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var awake = mins >= 6 * 60 + 1 && mins < 19 * 60;
+    var n = document.querySelector('.night-img'), d = document.querySelector('.day-img');
     document.body.className = (awake ? 'day' : 'night')
-      + (document.querySelector('.night-img').naturalWidth ? ' has-night' : '')
-      + (document.querySelector('.day-img').naturalWidth ? ' has-day' : '');
+      + (n && n.naturalWidth ? ' has-night' : '')
+      + (d && d.naturalWidth ? ' has-day' : '');
   }
-  update();
-  setInterval(update, 30000);
+  // Size everything in pixels (older iPads don't handle vw/vh/clamp well)
+  function size() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var imgs = document.querySelectorAll('.photo');
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i], r = (im.naturalWidth || 4) / (im.naturalHeight || 3);
+      var maxW = w * 0.92 - 20, maxH = h * 0.70 - 20;
+      var iw = Math.min(maxW, maxH * r);
+      im.style.width = Math.round(iw) + 'px';
+      im.style.height = Math.round(iw / r) + 'px';
+    }
+    var svg = document.querySelector('svg');
+    svg.setAttribute('width', w); svg.setAttribute('height', Math.round(h * 0.72));
+    var fs = Math.max(20, Math.min(56, w * 0.045));
+    var msgs = document.querySelectorAll('.msg');
+    for (var k = 0; k < msgs.length; k++) msgs[k].style.fontSize = Math.round(fs) + 'px';
+  }
+  function refresh() { setMode(); size(); }
+  window.update = refresh;
+  refresh();
+  setInterval(refresh, 30000);
+  window.addEventListener('resize', size, false);
+  window.addEventListener('orientationchange', function () { setTimeout(size, 300); }, false);
 </script>
+</div>
 </body>
 </html>
