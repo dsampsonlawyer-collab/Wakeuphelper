@@ -1,40 +1,42 @@
 name: Update weather and planes
 
+# Builds the website together with fresh weather and plane data, and publishes it to GitHub Pages.
+# Needs Settings -> Pages -> Source set to "GitHub Actions".
 on:
   schedule:
     # Every 5 minutes from 8:00am to 6:59pm Perth time (Perth = UTC+8, so 00:00-10:59 UTC)
     - cron: '*/5 0-10 * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: update-data
+  group: pages
   cancel-in-progress: true
 
 jobs:
-  update:
+  deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: .github
-      - name: Fetch data and publish to the "data" branch
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
+      - name: Build site with fresh data
         run: |
-          mkdir -p out && cd out
-          for i in 1 2 3; do
-            python3 "$GITHUB_WORKSPACE/.github/scripts/fetch.py" "$PWD" "$i" || echo "some data failed this round"
-            if ls *.json >/dev/null 2>&1; then
-              rm -rf .git
-              git init -q -b data
-              git add -A
-              git -c user.name="wake-clock-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Update data"
-              git push -qf "https://x-access-token:${TOKEN}@github.com/${REPO}.git" data
-            fi
-            if [ "$i" -lt 3 ]; then sleep 80; fi
-          done
+          mkdir -p _site/data
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+          python3 .github/scripts/fetch.py _site/data 1 || echo "some data failed"
+          ls -la _site _site/data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

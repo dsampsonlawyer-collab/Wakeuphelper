@@ -208,7 +208,9 @@ def fetch_planes():
             "callsign": cs, "airline": airline, "reg": reg, "type": typ, "kind": kind, "heli": heli,
             "alt_ft": alt, "alt_m": int(round(alt * 0.3048 / 10.0) * 10),
             "speed_kmh": int(round((gs or 0) * 1.852)), "dist_km": round(dist, 1),
-            "dir": compass(brg_from_home), "status": status, "eta_min": eta,
+            "dir": compass(brg_from_home), "brg": int(round(brg_from_home)),
+            "track": int(round(track)) if track is not None else None,
+            "status": status, "eta_min": eta,
             "landing": bool(alt < 6000 and rate < -300), "climbing": bool(alt < 10000 and rate > 300),
             "lat": lat, "lon": lon,
         })

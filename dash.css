@@ -7,7 +7,7 @@ body.dash #wrap { display: none; }
 #dash .card {
   position: absolute; overflow: hidden;
   -webkit-box-sizing: border-box; box-sizing: border-box;
-  padding: .55em .8em;
+  padding: .5em .75em;
   background-color: #f3e7cd;
   background-image: -webkit-linear-gradient(top, #f8efdc, #ecdcbc);
   background-image: linear-gradient(#f8efdc, #ecdcbc);
@@ -15,67 +15,97 @@ body.dash #wrap { display: none; }
   border: 3px solid #e3cfa6;
   -webkit-box-shadow: 0 5px 18px rgba(0,0,0,.25), inset 0 0 24px rgba(110,180,100,.35);
   box-shadow: 0 5px 18px rgba(0,0,0,.25), inset 0 0 24px rgba(110,180,100,.35);
-  line-height: 1.22;
+  line-height: 1.2;
 }
-#dash .ct { font-weight: 700; font-size: 1.15em; color: #7a4a2a; text-align: center; margin-bottom: .3em;
+#dash .ct { font-weight: 700; font-size: 1.12em; color: #7a4a2a; text-align: center; margin-bottom: .25em;
             white-space: nowrap; overflow: hidden; }
-#dash .muted { color: #8a6a55; font-size: 1.05em; margin-top: 1em; text-align: center; }
-#dash .tiny { font-size: .78em; color: #8a6a55; text-align: center; margin-top: .35em; }
-#dash .line { margin: .18em 0; }
-#dash .line.big { font-size: 1.15em; }
-#dash .emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+#dash .muted { color: #8a6a55; font-size: 1.1em; margin-top: 1.2em; text-align: center; }
+#dash .tiny { font-size: .75em; color: #8a6a55; margin-top: .3em; }
+#dash .emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; font-style: normal; }
+#dash .chip { display: inline-block; background: #fff8e6; border: 1.5px solid #e3cfa6; border-radius: 1em;
+              padding: .05em .55em; margin: .12em .05em; font-size: .92em; white-space: nowrap; }
 
 /* header */
 #dhead { padding: 0 1em !important; }
-#dthumb { position: absolute; left: .7em; top: 11%; border-radius: 50%;
+#dthumb { position: absolute; left: .7em; top: 10%; border-radius: 50%;
           background: url(day.jpg) 40% 45% no-repeat; -webkit-background-size: cover; background-size: cover;
           border: 3px solid #e3cfa6; }
 #dclock { position: absolute; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
-#dtime { font-size: 2.6em; font-weight: 700; line-height: 1; }
-#ddate { font-size: 1.25em; margin-top: .1em; }
-#dschool { position: absolute; right: 1em; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%);
-           text-align: right; }
-#dschool .sbig { font-size: 1.55em; font-weight: 700; }
-#dschool .ssub { font-size: 1.1em; }
-#dschool .stom { font-size: .9em; color: #8a6a55; }
+#dtime { font-size: 2.5em; font-weight: 700; line-height: 1; }
+#ddate { font-size: 1.15em; }
+#dcount .chip { font-size: .85em; }
+#dschool { position: absolute; right: 1em; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+#dschool .sicon { float: left; font-size: 2.6em; line-height: 1; margin-right: .2em; }
+#dschool .stext { overflow: hidden; }
+#dschool .sbig { font-size: 1.45em; font-weight: 700; line-height: 1.05; }
+#dschool .ssub { font-size: 1em; }
+#dschool .stom { font-size: .85em; color: #8a6a55; }
 
 /* weather now */
-#dash .nowrow { text-align: center; line-height: 1; margin: .1em 0 0; }
-#dash .bigemo { font-size: 2.8em; vertical-align: middle; }
-#dash .bigtemp { font-size: 3.2em; font-weight: 700; vertical-align: middle; margin-left: .15em; }
-#dash .nowlabel { text-align: center; font-size: 1.2em; font-weight: 700; margin-bottom: .2em; }
+#dash .nowtop { text-align: center; line-height: 1; white-space: nowrap; }
+#dash .bigemo { font-size: 2.7em; vertical-align: middle; }
+#dash .bigtemp { font-size: 3.1em; font-weight: 700; vertical-align: middle; margin: 0 .12em; }
+#dash .hilo { display: inline-block; vertical-align: middle; text-align: left; font-size: 1em; line-height: 1.25; font-weight: 700; }
+#dash .hi { color: #e8590c; } #dash .lo { color: #1c7ed6; }
+#dash .nowlabel { text-align: center; font-size: 1.15em; font-weight: 700; }
+#dash .chips { text-align: center; }
+#dash .uvrow { margin: .2em .2em 0; }
+#dash .uvlab { font-size: .85em; font-weight: 700; }
+#dash .uvbar { position: relative; height: .55em; border-radius: .3em; margin-top: .1em;
+  background: #f59f00;
+  background-image: -webkit-linear-gradient(left, #40c057, #fcc419, #fd7e14, #e03131, #9c36b5);
+  background-image: linear-gradient(to right, #40c057, #fcc419, #fd7e14, #e03131, #9c36b5); }
+#dash .uvmark { position: absolute; top: -.3em; width: .5em; height: 1.1em; margin-left: -.25em; background: #fff;
+                border: 2px solid #5b3a2c; border-radius: .25em; }
+#dash .wear { text-align: center; margin-top: .3em; font-weight: 700; font-size: .95em; }
 
 /* forecast */
-#dash table.fc { width: 100%; border-collapse: collapse; text-align: center; margin-top: .3em; }
+#dash table.fc { width: 100%; border-collapse: collapse; text-align: center; }
 #dash table.fc td { width: 20%; vertical-align: top; }
-#dash .fd { font-weight: 700; font-size: 1.05em; }
-#dash .fe { font-size: 2em; line-height: 1.25; }
-#dash .fmax { font-weight: 700; font-size: 1.2em; }
-#dash .fmin { color: #8a6a55; }
-#dash .fr { font-size: .85em; color: #4a7aa0; }
-
-/* planes */
-#dash .pl { border-top: 1px dashed #d8c39b; padding: .22em 0; }
-#dash .pl:first-of-type { border-top: 0; }
-#dash .pn { font-weight: 700; white-space: nowrap; overflow: hidden; }
-#dash .ps { font-size: .85em; color: #7a5a45; white-space: nowrap; overflow: hidden; }
-#dash .pk { font-size: .8em; color: #9a7a62; white-space: nowrap; overflow: hidden; }
-#dash .badge { font-size: .75em; padding: .05em .45em; border-radius: .8em; color: #fff; vertical-align: middle; }
-#dash .b1 { background: #d6336c; }
-#dash .b2 { background: #2b8a3e; }
+#dash .fd { font-weight: 700; font-size: 1em; }
+#dash .fe { font-size: 1.8em; line-height: 1.2; }
+#dash .fmax { font-weight: 700; font-size: 1.1em; }
+#dash .fmin { color: #1c7ed6; font-weight: 700; }
+#dash .tb { position: relative; width: .65em; height: 3.2em; margin: .1em auto; background: #e6d6b4; border-radius: .35em; }
+#dash .tbi { position: absolute; left: 0; width: 100%; border-radius: .35em;
+  background: #f59f00;
+  background-image: -webkit-linear-gradient(top, #fd7e14, #fcc419, #4dabf7);
+  background-image: linear-gradient(#fd7e14, #fcc419, #4dabf7); }
+#dash .fr { font-size: .8em; color: #1c7ed6; }
+#dash .drop { font-size: .9em; }
 
 /* sun & moon */
-#dash .moonrow { margin-top: .35em; }
-#dash .moonpic { float: left; margin-right: .5em; }
-#dash .moontxt { overflow: hidden; padding-top: .2em; }
+#dash .arc { text-align: center; line-height: 0; }
+#dash .arclab { overflow: hidden; font-size: .95em; font-weight: 700; }
+#dash .arclab .l { float: left; } #dash .arclab .r { float: right; }
+#dash .daylen { text-align: center; font-size: .82em; color: #8a6a55; }
+#dash .moonrow { margin-top: .25em; }
+#dash .moonpic { float: left; margin-right: .5em; line-height: 0; }
+#dash .moontxt { overflow: hidden; padding-top: .35em; }
 
-/* fun fact */
-#dash .fact { font-size: 1.45em; text-align: center; margin-top: .4em; line-height: 1.25; }
+/* planes */
+#dash .radar { float: left; margin-right: .7em; line-height: 0; }
+#dash .plist { overflow: hidden; }
+#dash .pl { overflow: hidden; padding: .15em 0; border-bottom: 1px dashed #dcc8a2; }
+#dash .pnum { float: left; width: 1.45em; height: 1.45em; line-height: 1.45em; border-radius: 50%; color: #fff;
+              text-align: center; font-weight: 700; margin: .15em .4em 0 0; font-size: .95em; }
+#dash .pbody { overflow: hidden; }
+#dash .pn { font-weight: 700; white-space: nowrap; overflow: hidden; }
+#dash .ps { font-size: .82em; color: #7a5a45; white-space: nowrap; overflow: hidden; }
+#dash .badge { font-size: .72em; padding: .05em .45em; border-radius: .8em; color: #fff; vertical-align: middle; }
+
+/* fun fact banner */
+#c-fact { padding: .3em 1em !important; }
+#dash .facticon { float: left; font-size: 2.6em; line-height: 1; margin: .12em .35em 0 0; }
+#dash .factbody { overflow: hidden; }
+#dash .factlab { font-size: .8em; font-weight: 700; color: #7a4a2a; }
+#dash .fact { font-size: 1.25em; line-height: 1.2; }
 
 /* gem */
 #dash .gemwrap { overflow: hidden; }
-#dash .gempic { float: left; margin-right: .5em; }
-#dash .gemtxt { overflow: hidden; padding-top: .6em; }
-#dash .gemname { font-size: 1.6em; font-weight: 700; color: #7a4a2a; }
-#dash .gemmonth { font-size: .95em; color: #8a6a55; }
-#dash .gemfact { clear: both; margin-top: .25em; font-size: 1em; }
+#dash .gempic { float: left; margin-right: .4em; line-height: 0; }
+#dash .gemtxt { overflow: hidden; padding-top: .3em; }
+#dash .gemname { font-size: 1.45em; font-weight: 700; color: #7a4a2a; line-height: 1.1; }
+#dash .swatch span { display: inline-block; width: 1em; height: 1em; border-radius: 50%; margin: .2em .15em 0 0;
+                     border: 1.5px solid #c9b48a; }
+#dash .gemfact { clear: both; margin-top: .2em; font-size: .92em; }
