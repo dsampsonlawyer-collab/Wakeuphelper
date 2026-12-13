@@ -49,6 +49,10 @@
 
   .sparkle { animation: twinkle 1.2s ease-in-out infinite; }
   .sparkle.d1 { animation-delay: .4s; } .sparkle.d2 { animation-delay: .8s; }
+  .photo { display: none; max-width: 94vw; max-height: 78vh; border-radius: 28px;
+           border: 10px solid rgba(255,255,255,.85); box-shadow: 0 10px 40px rgba(0,0,0,.3); object-fit: contain; }
+  body.has-night.night .photo.night-img, body.has-day.day .photo.day-img { display: block; }
+  body.has-night.night svg, body.has-day.day svg { display: none; }
 </style>
 </head>
 <body class="night">
@@ -236,6 +240,9 @@
   </g>
 </svg>
 
+<img class="photo night-img" src="night.jpg" alt="" onload="window.update&&update()">
+<img class="photo day-img" src="day.jpg" alt="" onload="window.update&&update()">
+
 <div class="msg night-msg">Shh… stay in bed 🌙</div>
 <div class="msg day-msg">Good morning! Time to get up ☀️</div>
 
@@ -245,7 +252,9 @@
     const now = new Date();
     const mins = now.getHours() * 60 + now.getMinutes();
     const awake = mins >= 6 * 60 + 1 && mins < 19 * 60;
-    document.body.className = awake ? 'day' : 'night';
+    document.body.className = (awake ? 'day' : 'night')
+      + (document.querySelector('.night-img').naturalWidth ? ' has-night' : '')
+      + (document.querySelector('.day-img').naturalWidth ? ' has-day' : '');
   }
   update();
   setInterval(update, 30000);
