@@ -284,16 +284,15 @@
 <script src="dash.js" charset="utf-8"></script>
 <script>
   // Schedule:
-  //   7:00pm - 6:00am   red   "stay in bed" screen
+  //   6:30pm - 6:00am   red   "stay in bed" screen
   //   6:01am - 7:59am   green "good morning" screen
   //   8:00am - 6:29pm   green information dashboard
-  //   6:30pm - 6:59pm   green "good morning" picture (wind-down before bed)
   // Preview any screen with ?mode=night, ?mode=day or ?mode=dash on the end of the address.
   var forced = (location.search.match(/mode=(night|day|dash)/) || [])[1];
   function setMode() {
     var now = new Date();
     var mins = now.getHours() * 60 + now.getMinutes();
-    var mode = (mins >= 6 * 60 + 1 && mins < 19 * 60) ? 'day' : 'night';
+    var mode = (mins >= 6 * 60 + 1 && mins < 18 * 60 + 30) ? 'day' : 'night';
     if (mins >= 8 * 60 && mins < 18 * 60 + 30) mode = 'dash';
     if (forced) mode = forced;
     var n = document.querySelector('.night-img'), d = document.querySelector('.day-img');
