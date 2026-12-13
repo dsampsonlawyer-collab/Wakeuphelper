@@ -1,0 +1,40 @@
+name: Update weather and planes
+
+on:
+  schedule:
+    # Every 5 minutes from 8:00am to 6:59pm Perth time (Perth = UTC+8, so 00:00-10:59 UTC)
+    - cron: '*/5 0-10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - name: Fetch data and publish to the "data" branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p out && cd out
+          for i in 1 2 3; do
+            python3 "$GITHUB_WORKSPACE/.github/scripts/fetch.py" "$PWD" "$i" || echo "some data failed this round"
+            if ls *.json >/dev/null 2>&1; then
+              rm -rf .git
+              git init -q -b data
+              git add -A
+              git -c user.name="wake-clock-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Update data"
+              git push -qf "https://x-access-token:${TOKEN}@github.com/${REPO}.git" data
+            fi
+            if [ "$i" -lt 3 ]; then sleep 80; fi
+          done

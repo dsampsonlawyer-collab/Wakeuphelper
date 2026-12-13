@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="dash.css" rel="stylesheet">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; }
   body { font-family: "Chalkboard SE", "Comic Sans MS", "Marker Felt", sans-serif; }
@@ -27,7 +28,7 @@
     position: absolute; top: 50%; left: 0; width: 100%; text-align: center;
     -webkit-transform: translateY(-50%); transform: translateY(-50%);
   }
-  svg { display: block; margin: 0 auto; }
+  #wrap > svg { display: block; margin: 0 auto; }
   /* storybook parchment label to match the watercolour pictures */
   .msg {
     font-family: "Kalam", "Chalkboard SE", "Comic Sans MS", cursive;
@@ -80,7 +81,7 @@
   .photo { display: none; margin: 0 auto; border-radius: 28px;
            border: 10px solid #efe2c6; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
   body.has-night.night .photo.night-img, body.has-day.day .photo.day-img { display: block; }
-  body.has-night.night svg, body.has-day.day svg { display: none; }
+  body.has-night.night #wrap > svg, body.has-day.day #wrap > svg { display: none; }
 </style>
 </head>
 <body class="night">
@@ -275,16 +276,31 @@
 <div class="msg night-msg">Shh… stay in bed 🌙</div>
 <div class="msg day-msg">Good morning! Time to get up ☀️</div>
 
+</div>
+
+<div id="dash"></div>
+
+<script src="dash-data.js" charset="utf-8"></script>
+<script src="dash.js" charset="utf-8"></script>
 <script>
-  // Green (awake) from 6:01am to 6:59pm; red (sleep) from 7:00pm to 6:00am
+  // Schedule:
+  //   7:00pm - 6:00am   red   "stay in bed" screen
+  //   6:01am - 7:59am   green "good morning" screen
+  //   8:00am - 6:29pm   green information dashboard
+  //   6:30pm - 6:59pm   green "good morning" picture (wind-down before bed)
+  // Preview any screen with ?mode=night, ?mode=day or ?mode=dash on the end of the address.
+  var forced = (location.search.match(/mode=(night|day|dash)/) || [])[1];
   function setMode() {
     var now = new Date();
     var mins = now.getHours() * 60 + now.getMinutes();
-    var awake = mins >= 6 * 60 + 1 && mins < 19 * 60;
+    var mode = (mins >= 6 * 60 + 1 && mins < 19 * 60) ? 'day' : 'night';
+    if (mins >= 8 * 60 && mins < 18 * 60 + 30) mode = 'dash';
+    if (forced) mode = forced;
     var n = document.querySelector('.night-img'), d = document.querySelector('.day-img');
-    document.body.className = (awake ? 'day' : 'night')
+    document.body.className = (mode === 'night' ? 'night' : 'day') + (mode === 'dash' ? ' dash' : '')
       + (n && n.naturalWidth ? ' has-night' : '')
       + (d && d.naturalWidth ? ' has-day' : '');
+    if (window.Dash) { if (mode === 'dash') Dash.start(); else Dash.stop(); }
   }
   // Size everything in pixels (older iPads don't handle vw/vh/clamp well)
   function size() {
@@ -297,11 +313,12 @@
       im.style.width = Math.round(iw) + 'px';
       im.style.height = Math.round(iw / r) + 'px';
     }
-    var svg = document.querySelector('svg');
+    var svg = document.querySelector('#wrap svg');
     svg.setAttribute('width', w); svg.setAttribute('height', Math.round(h * 0.72));
     var fs = Math.max(20, Math.min(56, w * 0.045));
     var msgs = document.querySelectorAll('.msg');
     for (var k = 0; k < msgs.length; k++) msgs[k].style.fontSize = Math.round(fs) + 'px';
+    if (window.Dash) Dash.relayout();
   }
   function refresh() { setMode(); size(); }
   window.update = refresh;
@@ -309,7 +326,8 @@
   setInterval(refresh, 30000);
   window.addEventListener('resize', size, false);
   window.addEventListener('orientationchange', function () { setTimeout(size, 300); }, false);
+  // Reload once a day (3am) so the iPad picks up any updates to the page
+  setInterval(function () { var n = new Date(); if (n.getHours() === 3 && n.getMinutes() < 1) location.reload(); }, 50000);
 </script>
-</div>
 </body>
 </html>

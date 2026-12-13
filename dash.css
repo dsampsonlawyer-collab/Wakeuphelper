@@ -1,0 +1,81 @@
+/* Daytime dashboard: storybook parchment cards on the green morning background */
+#dash { display: none; position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden;
+        font-family: "Kalam", "Chalkboard SE", "Comic Sans MS", cursive; color: #5b3a2c; }
+body.dash #dash { display: block; }
+body.dash #wrap { display: none; }
+
+#dash .card {
+  position: absolute; overflow: hidden;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+  padding: .55em .8em;
+  background-color: #f3e7cd;
+  background-image: -webkit-linear-gradient(top, #f8efdc, #ecdcbc);
+  background-image: linear-gradient(#f8efdc, #ecdcbc);
+  border-radius: 1.1em;
+  border: 3px solid #e3cfa6;
+  -webkit-box-shadow: 0 5px 18px rgba(0,0,0,.25), inset 0 0 24px rgba(110,180,100,.35);
+  box-shadow: 0 5px 18px rgba(0,0,0,.25), inset 0 0 24px rgba(110,180,100,.35);
+  line-height: 1.22;
+}
+#dash .ct { font-weight: 700; font-size: 1.15em; color: #7a4a2a; text-align: center; margin-bottom: .3em;
+            white-space: nowrap; overflow: hidden; }
+#dash .muted { color: #8a6a55; font-size: 1.05em; margin-top: 1em; text-align: center; }
+#dash .tiny { font-size: .78em; color: #8a6a55; text-align: center; margin-top: .35em; }
+#dash .line { margin: .18em 0; }
+#dash .line.big { font-size: 1.15em; }
+#dash .emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+
+/* header */
+#dhead { padding: 0 1em !important; }
+#dthumb { position: absolute; left: .7em; top: 11%; border-radius: 50%;
+          background: url(day.jpg) 40% 45% no-repeat; -webkit-background-size: cover; background-size: cover;
+          border: 3px solid #e3cfa6; }
+#dclock { position: absolute; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+#dtime { font-size: 2.6em; font-weight: 700; line-height: 1; }
+#ddate { font-size: 1.25em; margin-top: .1em; }
+#dschool { position: absolute; right: 1em; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%);
+           text-align: right; }
+#dschool .sbig { font-size: 1.55em; font-weight: 700; }
+#dschool .ssub { font-size: 1.1em; }
+#dschool .stom { font-size: .9em; color: #8a6a55; }
+
+/* weather now */
+#dash .nowrow { text-align: center; line-height: 1; margin: .1em 0 0; }
+#dash .bigemo { font-size: 2.8em; vertical-align: middle; }
+#dash .bigtemp { font-size: 3.2em; font-weight: 700; vertical-align: middle; margin-left: .15em; }
+#dash .nowlabel { text-align: center; font-size: 1.2em; font-weight: 700; margin-bottom: .2em; }
+
+/* forecast */
+#dash table.fc { width: 100%; border-collapse: collapse; text-align: center; margin-top: .3em; }
+#dash table.fc td { width: 20%; vertical-align: top; }
+#dash .fd { font-weight: 700; font-size: 1.05em; }
+#dash .fe { font-size: 2em; line-height: 1.25; }
+#dash .fmax { font-weight: 700; font-size: 1.2em; }
+#dash .fmin { color: #8a6a55; }
+#dash .fr { font-size: .85em; color: #4a7aa0; }
+
+/* planes */
+#dash .pl { border-top: 1px dashed #d8c39b; padding: .22em 0; }
+#dash .pl:first-of-type { border-top: 0; }
+#dash .pn { font-weight: 700; white-space: nowrap; overflow: hidden; }
+#dash .ps { font-size: .85em; color: #7a5a45; white-space: nowrap; overflow: hidden; }
+#dash .pk { font-size: .8em; color: #9a7a62; white-space: nowrap; overflow: hidden; }
+#dash .badge { font-size: .75em; padding: .05em .45em; border-radius: .8em; color: #fff; vertical-align: middle; }
+#dash .b1 { background: #d6336c; }
+#dash .b2 { background: #2b8a3e; }
+
+/* sun & moon */
+#dash .moonrow { margin-top: .35em; }
+#dash .moonpic { float: left; margin-right: .5em; }
+#dash .moontxt { overflow: hidden; padding-top: .2em; }
+
+/* fun fact */
+#dash .fact { font-size: 1.45em; text-align: center; margin-top: .4em; line-height: 1.25; }
+
+/* gem */
+#dash .gemwrap { overflow: hidden; }
+#dash .gempic { float: left; margin-right: .5em; }
+#dash .gemtxt { overflow: hidden; padding-top: .6em; }
+#dash .gemname { font-size: 1.6em; font-weight: 700; color: #7a4a2a; }
+#dash .gemmonth { font-size: .95em; color: #8a6a55; }
+#dash .gemfact { clear: both; margin-top: .25em; font-size: 1em; }
