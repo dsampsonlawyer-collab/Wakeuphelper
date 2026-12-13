@@ -83,12 +83,12 @@
       if (ymd(hs) > key) ev.push({ d: hs, icon: "☀️", text: "Holidays" });
     }
     ev.sort(function (a, b) { return a.d - b.d; });
-    // Countdown to a special day (24 December), shown all year round
+    // Christmas Eve countdown, shown all year round
     var eve = new Date(d.getFullYear(), 11, 24, 12), out = [], seen = {};
     if (ymd(eve) < key) eve = new Date(d.getFullYear() + 1, 11, 24, 12);
     var ne = daysBetween(d, eve);
-    out.push('<span class="chip special">' + emo("🎁") + (ne === 0 ? ' It\'s the special day! ' + emo("🎉") :
-      ' <b>' + ne + '</b> day' + (ne === 1 ? '' : 's') + ' until the special day ' + emo("✨")) + '</span>');
+    out.push('<span class="chip xmas">' + emo("🎅") + (ne === 0 ? ' It\'s Christmas Eve! ' + emo("🎄") :
+      ' <b>' + ne + '</b> day' + (ne === 1 ? '' : 's') + ' until Christmas Eve') + '</span>');
     for (i = 0; i < ev.length && out.length < 2; i++) {
       var n = daysBetween(d, ev[i].d);
       if (n < 1 || n > 70 || seen[ev[i].text]) continue;
