@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Unicorn Wake Clock</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: "Chalkboard SE", "Comic Sans MS", "Marker Felt", system-ui, sans-serif;
+    transition: background 2s;
+  }
+  body.night { background: radial-gradient(circle at 50% 30%, #d4204f 0%, #a3123a 55%, #6e0a28 100%); }
+  body.day   { background: radial-gradient(circle at 50% 30%, #5be08a 0%, #2bb35f 55%, #17803f 100%); }
+
+  svg { width: 100vw; height: 78vh; display: block; }
+  .msg {
+    font-size: clamp(32px, 7vw, 80px); color: #fff; text-align: center; margin: 0 4vw;
+    text-shadow: 0 4px 12px rgba(0,0,0,.25);
+  }
+  .scene { display: none; }
+  body.night .night-scene, body.day .day-scene { display: inline; }
+  body.night .day-msg, body.day .night-msg { display: none; }
+
+  /* animations */
+  .twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+  .twinkle.d1 { animation-delay: .6s; } .twinkle.d2 { animation-delay: 1.2s; } .twinkle.d3 { animation-delay: 1.8s; }
+  @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+  .zzz { animation: floatz 4s ease-in infinite; opacity: 0; }
+  .zzz.d1 { animation-delay: 1.3s; } .zzz.d2 { animation-delay: 2.6s; }
+  @keyframes floatz { 0% { opacity: 0; transform: translate(0,0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(40px,-90px); } }
+
+  .breathe { animation: breathe 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+  @keyframes breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.03); } }
+
+  .fly { animation: fly 3s ease-in-out infinite; }
+  @keyframes fly { 0%,100% { transform: translate(0,0); } 50% { transform: translate(0,-18px); } }
+
+  .flap { animation: flap .35s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: right center; }
+  .flap.r { transform-origin: left center; }
+  @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.6); } }
+
+  .spin { animation: spin 30s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .sparkle { animation: twinkle 1.2s ease-in-out infinite; }
+  .sparkle.d1 { animation-delay: .4s; } .sparkle.d2 { animation-delay: .8s; }
+</style>
+</head>
+<body class="night">
+
+<svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <linearGradient id="horn" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f7c948"/><stop offset="1" stop-color="#fff3b0"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f7ff" stop-opacity=".95"/><stop offset="1" stop-color="#c9a7ff" stop-opacity=".7"/>
+    </linearGradient>
+    <g id="star"><path d="M0,-12 L3.5,-3.5 12,0 3.5,3.5 0,12 -3.5,3.5 -12,0 -3.5,-3.5Z" fill="#fff6c7"/></g>
+  </defs>
+
+  <!-- ================= NIGHT: sleeping unicorn & fairy ================= -->
+  <g class="scene night-scene">
+    <!-- stars -->
+    <use href="#star" x="90"  y="90"  class="twinkle"/>
+    <use href="#star" x="250" y="60"  class="twinkle d1"/>
+    <use href="#star" x="420" y="120" class="twinkle d2"/>
+    <use href="#star" x="600" y="70"  class="twinkle d3"/>
+    <use href="#star" x="900" y="230" class="twinkle d1"/>
+    <use href="#star" x="140" y="300" class="twinkle d2"/>
+    <use href="#star" x="520" y="250" class="twinkle"/>
+
+    <!-- crescent moon -->
+    <g transform="translate(800,150)">
+      <mask id="moonCut"><circle r="95" fill="#fff"/><circle cx="45" cy="-30" r="85" fill="#000"/></mask>
+      <circle r="95" fill="#fff4c2" mask="url(#moonCut)"/>
+      <!-- sleeping fairy on the moon -->
+      <g transform="translate(-55,55) rotate(-15)">
+        <ellipse cx="-12" cy="-20" rx="26" ry="14" fill="url(#wing)" transform="rotate(-30 -12 -20)"/>
+        <ellipse cx="10" cy="-24" rx="24" ry="12" fill="url(#wing)" transform="rotate(20 10 -24)"/>
+        <path d="M-20,0 Q0,-18 22,0 L14,14 L-14,14Z" fill="#ff8fcf"/>
+        <circle cx="-30" cy="-4" r="13" fill="#ffd9c2"/>
+        <path d="M-44,-8 Q-32,-26 -18,-10 Q-30,-16 -44,-8Z" fill="#ffb347"/>
+        <path d="M-35,-3 q4,3 8,0" stroke="#5a3a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- cloud bed -->
+    <g fill="#ffffff" opacity=".95">
+      <ellipse cx="500" cy="560" rx="330" ry="70"/>
+      <circle cx="270" cy="520" r="70"/><circle cx="380" cy="490" r="90"/>
+      <circle cx="520" cy="480" r="100"/><circle cx="650" cy="500" r="85"/><circle cx="740" cy="530" r="60"/>
+    </g>
+
+    <!-- sleeping unicorn lying on cloud -->
+    <g transform="translate(470,430)">
+      <g class="breathe">
+        <!-- tail -->
+        <path d="M-120,10 C-190,-10 -200,60 -150,70 C-180,40 -150,20 -120,30Z" fill="#c38bff"/>
+        <path d="M-120,20 C-175,20 -175,75 -135,80 C-155,55 -140,40 -118,38Z" fill="#ff9ad5"/>
+        <!-- body -->
+        <ellipse cx="0" cy="20" rx="130" ry="62" fill="#fff" stroke="#ecdcf5" stroke-width="4"/>
+        <!-- tucked legs -->
+        <ellipse cx="-70" cy="72" rx="40" ry="16" fill="#fff" stroke="#ecdcf5" stroke-width="3"/>
+        <ellipse cx="40"  cy="74" rx="44" ry="16" fill="#fff" stroke="#ecdcf5" stroke-width="3"/>
+        <ellipse cx="-36" cy="78" rx="14" ry="10" fill="#d9c2f0"/>
+        <ellipse cx="80"  cy="80" rx="14" ry="10" fill="#d9c2f0"/>
+      </g>
+      <!-- head resting -->
+      <g transform="translate(130,10) rotate(12)">
+        <path d="M-40,-10 C-30,-60 20,-70 40,-40 L30,20 C0,30 -30,25 -40,-10Z" fill="#fff" stroke="#ecdcf5" stroke-width="4"/>
+        <ellipse cx="45" cy="0" rx="34" ry="28" fill="#fff" stroke="#ecdcf5" stroke-width="4"/>
+        <ellipse cx="68" cy="8" rx="16" ry="14" fill="#ffe3ee"/>
+        <circle cx="72" cy="6" r="2.5" fill="#d48aa5"/>
+        <!-- closed eye -->
+        <path d="M30,-6 q10,9 20,0" stroke="#4a2f4f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M32,-3 l-4,5 M40,0 l0,6 M48,-3 l4,5" stroke="#4a2f4f" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="44" cy="14" rx="9" ry="5" fill="#ffb6cf" opacity=".8"/>
+        <!-- ear + horn -->
+        <path d="M20,-30 L18,-58 L36,-36Z" fill="#fff" stroke="#ecdcf5" stroke-width="3"/>
+        <path d="M38,-30 L66,-82 L52,-26Z" fill="url(#horn)" stroke="#e0a800" stroke-width="2"/>
+        <!-- mane -->
+        <circle cx="-30" cy="-30" r="18" fill="#ff9ad5"/>
+        <circle cx="-8"  cy="-50" r="18" fill="#c38bff"/>
+        <circle cx="16"  cy="-52" r="15" fill="#7fd3ff"/>
+        <circle cx="-42" cy="-6"  r="16" fill="#c38bff"/>
+      </g>
+      <!-- zzz -->
+      <text x="200" y="-50" font-size="44" fill="#fff" font-weight="bold" class="zzz">Z</text>
+      <text x="200" y="-50" font-size="36" fill="#fff" font-weight="bold" class="zzz d1">z</text>
+      <text x="200" y="-50" font-size="28" fill="#fff" font-weight="bold" class="zzz d2">z</text>
+    </g>
+  </g>
+
+  <!-- ================= DAY: awake unicorn & flying fairy ================= -->
+  <g class="scene day-scene">
+    <!-- sun -->
+    <g transform="translate(150,140)">
+      <g class="spin" stroke="#fff3a0" stroke-width="10" stroke-linecap="round">
+        <line x1="0" y1="-100" x2="0" y2="-130"/><line x1="0" y1="100" x2="0" y2="130"/>
+        <line x1="-100" y1="0" x2="-130" y2="0"/><line x1="100" y1="0" x2="130" y2="0"/>
+        <line x1="71" y1="71" x2="92" y2="92"/><line x1="-71" y1="-71" x2="-92" y2="-92"/>
+        <line x1="71" y1="-71" x2="92" y2="-92"/><line x1="-71" y1="71" x2="-92" y2="92"/>
+      </g>
+      <circle r="80" fill="#ffe14d"/>
+      <circle cx="-25" cy="-10" r="7" fill="#7a5200"/><circle cx="25" cy="-10" r="7" fill="#7a5200"/>
+      <path d="M-30,20 Q0,48 30,20" stroke="#7a5200" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- rainbow -->
+    <g fill="none" stroke-width="26" opacity=".9">
+      <path d="M380,560 A270,270 0 0 1 920,560" stroke="#ff6b6b"/>
+      <path d="M406,560 A244,244 0 0 1 894,560" stroke="#ffb347"/>
+      <path d="M432,560 A218,218 0 0 1 868,560" stroke="#ffe14d"/>
+      <path d="M458,560 A192,192 0 0 1 842,560" stroke="#7fd3ff"/>
+      <path d="M484,560 A166,166 0 0 1 816,560" stroke="#c38bff"/>
+    </g>
+
+    <!-- hills -->
+    <ellipse cx="250" cy="720" rx="450" ry="180" fill="#9bf0b5"/>
+    <ellipse cx="800" cy="740" rx="450" ry="190" fill="#7fe3a0"/>
+    <!-- flowers -->
+    <g>
+      <circle cx="120" cy="620" r="10" fill="#ff8fcf"/><circle cx="120" cy="620" r="4" fill="#ffe14d"/>
+      <circle cx="210" cy="660" r="10" fill="#c38bff"/><circle cx="210" cy="660" r="4" fill="#ffe14d"/>
+      <circle cx="840" cy="640" r="10" fill="#ff8fcf"/><circle cx="840" cy="640" r="4" fill="#ffe14d"/>
+      <circle cx="930" cy="610" r="10" fill="#7fd3ff"/><circle cx="930" cy="610" r="4" fill="#ffe14d"/>
+    </g>
+
+    <!-- standing unicorn -->
+    <g transform="translate(460,470)">
+      <!-- tail -->
+      <path d="M-95,-20 C-170,-40 -175,60 -120,70 C-150,30 -125,0 -95,0Z" fill="#c38bff"/>
+      <path d="M-95,-5 C-160,0 -150,80 -105,85 C-130,50 -115,25 -92,15Z" fill="#ff9ad5"/>
+      <!-- legs -->
+      <g fill="#fff" stroke="#ecdcf5" stroke-width="4">
+        <rect x="-75" y="10" width="26" height="110" rx="12"/>
+        <rect x="-40" y="10" width="26" height="110" rx="12"/>
+        <rect x="35"  y="10" width="26" height="110" rx="12"/>
+        <rect x="68"  y="10" width="26" height="110" rx="12"/>
+      </g>
+      <g fill="#c9a7ff">
+        <rect x="-75" y="104" width="26" height="18" rx="6"/><rect x="-40" y="104" width="26" height="18" rx="6"/>
+        <rect x="35"  y="104" width="26" height="18" rx="6"/><rect x="68"  y="104" width="26" height="18" rx="6"/>
+      </g>
+      <!-- neck -->
+      <path d="M50,-30 C70,-90 100,-130 135,-130 L150,-80 C120,-60 105,-20 95,10Z" fill="#fff" stroke="#ecdcf5" stroke-width="4"/>
+      <!-- body -->
+      <ellipse cx="0" cy="0" rx="115" ry="62" fill="#fff" stroke="#ecdcf5" stroke-width="4"/>
+      <!-- head -->
+      <ellipse cx="150" cy="-125" rx="44" ry="34" fill="#fff" stroke="#ecdcf5" stroke-width="4"/>
+      <ellipse cx="184" cy="-112" rx="22" ry="19" fill="#ffe3ee"/>
+      <circle cx="190" cy="-115" r="3" fill="#d48aa5"/>
+      <path d="M176,-100 q10,8 20,0" stroke="#d48aa5" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- open eye -->
+      <circle cx="148" cy="-130" r="9" fill="#3a2440"/>
+      <circle cx="151" cy="-133" r="3.5" fill="#fff"/>
+      <path d="M138,-142 l-6,-6 M146,-143 l-2,-8 M154,-142 l2,-7" stroke="#3a2440" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="160" cy="-108" rx="10" ry="6" fill="#ffb6cf" opacity=".8"/>
+      <!-- ear + horn -->
+      <path d="M118,-150 L112,-185 L136,-158Z" fill="#fff" stroke="#ecdcf5" stroke-width="3"/>
+      <path d="M140,-155 L160,-225 L162,-152Z" fill="url(#horn)" stroke="#e0a800" stroke-width="2"/>
+      <!-- mane -->
+      <circle cx="112" cy="-140" r="20" fill="#ff9ad5"/>
+      <circle cx="96"  cy="-110" r="20" fill="#c38bff"/>
+      <circle cx="82"  cy="-78"  r="19" fill="#7fd3ff"/>
+      <circle cx="70"  cy="-46"  r="17" fill="#ff9ad5"/>
+      <circle cx="128" cy="-162" r="14" fill="#c38bff"/>
+    </g>
+
+    <!-- flying fairy -->
+    <g transform="translate(780,260)">
+      <g class="fly">
+        <ellipse cx="-30" cy="-10" rx="40" ry="22" fill="url(#wing)" class="flap"/>
+        <ellipse cx="30"  cy="-10" rx="40" ry="22" fill="url(#wing)" class="flap r"/>
+        <ellipse cx="-24" cy="18" rx="26" ry="14" fill="url(#wing)" class="flap"/>
+        <ellipse cx="24"  cy="18" rx="26" ry="14" fill="url(#wing)" class="flap r"/>
+        <path d="M-20,0 L20,0 L32,55 L-32,55Z" fill="#ff8fcf"/>
+        <circle cx="0" cy="-22" r="20" fill="#ffd9c2"/>
+        <path d="M-22,-26 Q0,-56 22,-26 Q12,-38 0,-36 Q-12,-38 -22,-26Z" fill="#ffb347"/>
+        <circle cx="-7" cy="-22" r="3" fill="#3a2440"/><circle cx="7" cy="-22" r="3" fill="#3a2440"/>
+        <path d="M-7,-13 q7,6 14,0" stroke="#3a2440" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="-20" y1="10" x2="-70" y2="-30" stroke="#ffd9c2" stroke-width="6" stroke-linecap="round"/>
+        <line x1="-70" y1="-30" x2="-95" y2="-60" stroke="#fff" stroke-width="4"/>
+        <use href="#star" x="-98" y="-64" transform="scale(1)"/>
+        <use href="#star" x="-130" y="-40" class="sparkle"/>
+        <use href="#star" x="-115" y="-95" class="sparkle d1"/>
+        <use href="#star" x="-150" y="-80" class="sparkle d2"/>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<div class="msg night-msg">Shh… stay in bed 🌙</div>
+<div class="msg day-msg">Good morning! Time to get up ☀️</div>
+
+<script>
+  // Green (awake) from 6:01am to 6:59pm; red (sleep) from 7:00pm to 6:00am
+  function update() {
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const awake = mins >= 6 * 60 + 1 && mins < 19 * 60;
+    document.body.className = awake ? 'day' : 'night';
+  }
+  update();
+  setInterval(update, 30000);
+</script>
+</body>
+</html>
