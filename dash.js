@@ -71,9 +71,6 @@
   }
   function countdowns(d) {
     var key = ymd(d), ev = [], i;
-    var xmas = new Date(d.getFullYear(), 11, 25, 12);
-    if (ymd(xmas) < key) xmas = new Date(d.getFullYear() + 1, 11, 25, 12);
-    ev.push({ d: xmas, icon: "🎄", text: "Christmas" });
     for (var k in PUBLIC_HOLIDAYS) {
       if (PUBLIC_HOLIDAYS.hasOwnProperty(k) && k > key && PUBLIC_HOLIDAYS[k].indexOf("Christmas") < 0 && PUBLIC_HOLIDAYS[k].indexOf("Boxing") < 0) {
         ev.push({ d: parseYmd(k), icon: "🎉", text: PUBLIC_HOLIDAYS[k] });
@@ -86,7 +83,12 @@
       if (ymd(hs) > key) ev.push({ d: hs, icon: "☀️", text: "Holidays" });
     }
     ev.sort(function (a, b) { return a.d - b.d; });
-    var out = [], seen = {};
+    // Christmas Eve countdown, shown all year round
+    var eve = new Date(d.getFullYear(), 11, 24, 12), out = [], seen = {};
+    if (ymd(eve) < key) eve = new Date(d.getFullYear() + 1, 11, 24, 12);
+    var ne = daysBetween(d, eve);
+    out.push('<span class="chip xmas">' + emo("🎅") + (ne === 0 ? ' It\'s Christmas Eve! ' + emo("🎄") :
+      ' <b>' + ne + '</b> day' + (ne === 1 ? '' : 's') + ' until Christmas Eve') + '</span>');
     for (i = 0; i < ev.length && out.length < 2; i++) {
       var n = daysBetween(d, ev[i].d);
       if (n < 1 || n > 70 || seen[ev[i].text]) continue;

@@ -34,6 +34,7 @@ body.dash #wrap { display: none; }
 #dtime { font-size: 2.5em; font-weight: 700; line-height: 1; }
 #ddate { font-size: 1.15em; }
 #dcount .chip { font-size: .85em; }
+#dcount .chip.xmas { background: #fff0f0; border-color: #e8a0a0; color: #a61e1e; }
 #dschool { position: absolute; right: 1em; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
 #dschool .sicon { float: left; font-size: 2.6em; line-height: 1; margin-right: .2em; }
 #dschool .stext { overflow: hidden; }
